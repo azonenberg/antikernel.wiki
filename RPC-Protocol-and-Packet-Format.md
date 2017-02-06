@@ -2,7 +2,7 @@
 
 The RPC Network is made of a quad-tree of RPCv3Transceiver modules.
 
-###Flow Control
+##Flow Control
 
 Transmitter waits for rpc_rx_ready to be asserted
 
