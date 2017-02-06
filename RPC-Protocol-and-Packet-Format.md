@@ -1,7 +1,3 @@
-##Topology
-
-The RPC Network is made of a quad-tree of RPCv3Transceiver modules.
-
 ##Flow Control
 
 Transmitter waits for rpc_rx_ready to be asserted
@@ -9,6 +5,21 @@ Transmitter waits for rpc_rx_ready to be asserted
 Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
 
 Transmitter sends remaining data, if any, on consecutive clock edges.
+
+## Transmission
+
+Load rpc_fab_tx_* with the message to be sent
+
+Assert rpc_fab_tx_en for one cycle
+
+rpc_fab_tx_done goes high combinatorially for one cycle as the last word of the message is sent.
+
+Do not change rpc_fab_tx_* until rpc_fab_tx_done goes low.
+
+rpc_fab_tx_busy is high during the entire period of a send, including the "wait for rx_ready" phase.
+
+Note that if DATA_WIDTH=128 and rpc_tx_ready is set, rpc_fab_tx_done will be asserted combinatorially.
+
 
 ## RPC Packet Format
 
