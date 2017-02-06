@@ -1,6 +1,10 @@
 ##Flow Control
 
-The RPC network supports queued messages. Therefore transceivers must be in an rpc_rx_ready state to receive new messages.
+Transmitter waits for rpc_rx_ready to be asserted
+
+Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
+
+Transmitter sends remaining data, if any, on consecutive clock edges.
 
 ## RPC Packet Format
 
