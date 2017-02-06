@@ -1,6 +1,6 @@
 ##Topology
 
-The RPC Network is made of a quad-tree of RPCTransceiver modules. The RPC network supports blocking messages, therefore a receiver must signify that it's ready to receive another RPC message.
+The RPC Network is made of a quad-tree of RPCv3Transceiver modules.
 
 ##Flow Control
 
