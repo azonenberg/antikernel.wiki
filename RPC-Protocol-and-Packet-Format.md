@@ -1,5 +1,7 @@
 ##Flow Control
 
+The RPC Network is made of a quad-tree of RPCTransceiver modules. The RPC network supports blocking messages, therefore a receiver must signify that it's ready to receive another RPC message.
+
 Transmitter waits for rpc_rx_ready to be asserted
 
 Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
