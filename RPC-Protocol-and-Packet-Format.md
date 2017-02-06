@@ -1,5 +1,7 @@
 ##Flow Control
 
+RPCTransceiver modules support blocking and therefore must be in a ready state to receive new messages.
+
 Transmitter waits for rpc_rx_ready to be asserted
 
 Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
