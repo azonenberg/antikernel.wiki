@@ -10,7 +10,7 @@ Transmitter sends remaining data, if any, on consecutive clock edges.
 
 Messages are fixed 128-bit datagrams, consisting of eight 16-bit words.
 
-Word 0: tx_dst_addrt
+Word 0: tx_dst_addr
 
 Word 1: NODE_ADDR
 
