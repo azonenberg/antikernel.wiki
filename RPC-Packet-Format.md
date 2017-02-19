@@ -1,6 +1,4 @@
-## RPC Packet Format
-
-Messages are fixed 128-bit datagrams, consisting of eight 16-bit words.
+RPC Packets are fixed 128-bit datagrams, consisting of eight 16-bit words.
 
 Word 0: tx_dst_addr - The 16 bit address of the destination 
 
