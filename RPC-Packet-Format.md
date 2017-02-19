@@ -1,4 +1,4 @@
-RPC Packets are fixed 128-bit datagrams, consisting of eight 16-bit words. RPC Packets are sent and received by RPCTransceivers.
+RPC Packets are fixed 128-bit datagrams, consisting of eight 16-bit words. RPC Packets are sent and received by RPCTransceivers. Packets currently support up to 6 arbitrary 16 bit words, with one word sent per clock cycle.
 
 Word 0: tx_dst_addr - The 16 bit address of the destination 
 
@@ -6,7 +6,7 @@ Word 1: NODE_ADDR - The 16 bit source address
 
 Word 2: {tx_callnum, tx_type, tx_d0[20:16]} - Can be an RPC Call, A TX Type or the first of 6 arbitrary words
 
-Word 3: tx_d0[15:0]
+Word 3: tx_d0[15:0] 
 
 Word 4: tx_d1[31:16]
 
