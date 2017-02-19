@@ -26,11 +26,11 @@ RPC Transceivers support blocking operations and must therefore signify a "ready
 
 Transmitting packets requires the sender to follow a specific order of events.
 
-1) Sender must load rpc_fab_tx_* with the message to be sent
+1. Sender must load rpc_fab_tx_* with the message to be sent
 
-2) Assert rpc_fab_tx_en for one cycle
+2. Assert rpc_fab_tx_en for one cycle
 
-3) rpc_fab_tx_done goes high combinatorially for one cycle as the last word of the message is sent.
+3. rpc_fab_tx_done goes high combinatorially for one cycle as the last word of the message is sent.
 
 Note: Do not change rpc_fab_tx_* until rpc_fab_tx_done goes low
 
