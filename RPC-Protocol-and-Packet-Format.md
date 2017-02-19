@@ -1,3 +1,7 @@
+##Network Topology
+
+Antikernel nodes communicate through a [Network-On-A-Chip](https://en.wikipedia.org/wiki/Network_on_a_chip). Antikernel's NoC topology is a [quad-tree](https://en.wikipedia.org/wiki/Quadtree) of RPC routers that manager communication throughout Antikernel.
+
 ##Flow Control
 
 RPCTransceiver modules support blocking and therefore must be in a ready state to receive new messages.
