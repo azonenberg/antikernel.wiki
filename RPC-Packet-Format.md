@@ -16,15 +16,11 @@ Word 6: tx_d2[31:16]
 
 Word 7: tx_d2[15:0]
 
-
-
 ## RPCTransceiver
 
-RPCTransceiver modules support blocking - they must be in a "ready" state 
+RPCTransceivers support the concept of blocking and must therefore signify a "ready" state before being able to receiver further messages.
 
-RPCTransceiver modules support blocking and therefore must be in a ready state to receive new messages.
-
-Transmitter waits for rpc_rx_ready to be asserted
+To know that a transceiver is ready, the transmitter must wait for rpc_rx_ready to be asserted by the receiver.
 
 Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
 
