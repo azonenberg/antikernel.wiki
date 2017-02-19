@@ -22,7 +22,7 @@ RPC Transceivers support blocking operations and must therefore signify a "ready
 
 ## Transmission
 
-![](http://i.imgur.com/D2xKGX4.png)
+![](http://i.imgur.com/gUTTLIx.png)
 
 Transmitting packets requires the sender to follow a specific order of events.
 
