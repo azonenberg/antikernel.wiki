@@ -16,13 +16,9 @@ Word 6: tx_d2[31:16]
 
 Word 7: tx_d2[15:0]
 
-## RPCTransceiver
+## RPCTransceivers and Blocking
 
-RPCTransceivers support the concept of blocking and must therefore signify a "ready" state before being able to receiver further messages.
-
-To know that a transceiver is ready, the transmitter must wait for rpc_rx_ready to be asserted by the receiver.
-
-Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
+RPCTransceivers support the concept of blocking and must therefore signify a "ready" state before being able to receiver further messages. This is accomplished by the transmitting RPCTransceiver waiting for rpc_rx_ready to be asserted by the receiver. The transmitter then asserts rpc_tx_en and sends the first DATA_WIDTH(specified by SoC designer) bits of the message.
 
 Transmitter sends remaining data, if any, on consecutive clock edges.
 
@@ -31,9 +27,6 @@ Transmitter sends remaining data, if any, on consecutive clock edges.
 Load rpc_fab_tx_* with the message to be sent
 
 Assert rpc_fab_tx_en for one cycleAG debug tunnel provides a bridge from PC-based test code to IP running on an Antikernel SoC.
-
-ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
-Fra
 
 rpc_fab_tx_done goes high combinatorially for one cycle as the last word of the message is sent.
 
