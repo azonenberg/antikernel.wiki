@@ -1,9 +1,26 @@
-##Network Topology
+## RPC Packet Format
 
-Antikernel nodes communicate through a [Network-On-A-Chip](https://en.wikipedia.org/wiki/Network_on_a_chip). Antikernel's NoC topology is a [quad-tree](https://en.wikipedia.org/wiki/Quadtree) of RPC routers that manager communication between nodes.
+Messages are fixed 128-bit datagrams, consisting of eight 16-bit words.
+
+Word 0: tx_dst_addr - The 16 bit address of the destination 
+
+Word 1: NODE_ADDR - The 16 bit source address 
+
+Word 2: {tx_callnum, tx_type, tx_d0[20:16]} - Can be an RPC Call, A TX Type or the first of 6 arbitrary words
+
+Word 3: tx_d0[15:0]
+
+Word 4: tx_d1[31:16]
+
+Word 5: tx_d1[15:0]
+
+Word 6: tx_d2[31:16]
+
+Word 7: tx_d2[15:0]
 
 
-##Flow Control
+
+## RPCTransceiver
 
 RPCTransceiver modules support blocking - they must be in a "ready" state 
 
@@ -32,23 +49,3 @@ rpc_fab_tx_busy is high during the entire period of a send, including the "wait 
 
 Note that if DATA_WIDTH=128 and rpc_tx_ready is set, rpc_fab_tx_done will be asserted combinatorially.
 
-
-## RPC Packet Format
-
-Messages are fixed 128-bit datagrams, consisting of eight 16-bit words.
-
-Word 0: tx_dst_addr
-
-Word 1: NODE_ADDR
-
-Word 2: {tx_callnum, tx_type, tx_d0[20:16]}
-
-Word 3: tx_d0[15:0]
-
-Word 4: tx_d1[31:16]
-
-Word 5: tx_d1[15:0]
-
-Word 6: tx_d2[31:16]
-
-Word 7: tx_d2[15:0]
