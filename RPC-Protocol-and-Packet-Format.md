@@ -1,18 +1,18 @@
 ##Flow Control
 
 RPCTransceiver modules support blocking and therefore must be in a ready state to receive new messages.
-
 Transmitter waits for rpc_rx_ready to be asserted
-
 Transmitter asserts rpc_tx_en and sends the first DATA_WIDTH bits of the message
-
 Transmitter sends remaining data, if any, on consecutive clock edges.
 
 ## Transmission
 
 Load rpc_fab_tx_* with the message to be sent
 
-Assert rpc_fab_tx_en for one cycle
+Assert rpc_fab_tx_en for one cycleAG debug tunnel provides a bridge from PC-based test code to IP running on an Antikernel SoC.
+
+ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
+Fra
 
 rpc_fab_tx_done goes high combinatorially for one cycle as the last word of the message is sent.
 
