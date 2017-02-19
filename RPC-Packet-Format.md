@@ -18,11 +18,9 @@ Word 7: tx_d2[15:0]
 
 ## RPCTransceivers and Blocking
 
-RPCTransceivers support the concept of blocking and must therefore signify a "ready" state before being able to receiver further messages. This is accomplished by the transmitting RPCTransceiver waiting for rpc_rx_ready to be asserted by the receiver. The transmitter then asserts rpc_tx_en and sends the first DATA_WIDTH(specified by SoC designer) bits of the message.
+RPCTransceivers support the concept of blocking and must therefore signify a "ready" state before being able to receiver further messages. This is accomplished by the transmitting RPCTransceiver waiting for rpc_rx_ready to be asserted by the receiver. The transmitter then asserts rpc_tx_en and sends the first DATA_WIDTH(specified by SoC designer) bits of the message. The transmitter must then send the rest of the packet on the consecutive clock cycles.
 
-Transmitter sends remaining data, if any, on consecutive clock edges.
-
-## Transmission
+## RPCTransceiver Transmission
 
 Load rpc_fab_tx_* with the message to be sent
 
