@@ -9,10 +9,13 @@ ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
 
 ## Control / Base frame
 
-|   1 |   1 |       10 |      10 |           10 |   |               1 |          23 |               8 |
-|-----|-----|----------|---------|--------------|---|-----------------|-------------|-----------------|
-| ACK | NAK | SEQUENCE | CREDITS | ACK_SEQUENCE |   | PAYLOAD_PRESENT | RESERVED_23 | HEADER_CHECKSUM |
+|   1 |   1 |       10 |      10 |           10 |     |
+|-----|-----|----------|---------|--------------|-----|
+| ACK | NAK | SEQUENCE | CREDITS | ACK_SEQUENCE | ... |
 
+|               1 |          23 |               8 |
+|-----------------|-------------|-----------------|
+| PAYLOAD_PRESENT | RESERVED_23 | HEADER_CHECKSUM |
 
 * ACK (1 bit): Frame contains an acknowledgement
 * NAK (1 bit): Frame contains a negative acknowledgement
@@ -25,9 +28,21 @@ ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
 
 ## Data / Extended frame
 
-|   1 |   1 |       10 |      10 |           10 |   |               1 |   1 |   1 |     10 |          11 |               8 |   |     ... |   |               32 |
-|-----|-----|----------|---------|--------------|---|-----------------|-----|-----|--------|-------------|-----------------|---|---------|---|------------------|
-| ACK | NAK | SEQUENCE | CREDITS | ACK_SEQUENCE |   | PAYLOAD_PRESENT | RPC | DMA | LENGTH | RESERVED_11 | HEADER_CHECKSUM |   | PAYLOAD |   | PAYLOAD_CHECKSUM |
+|   1 |   1 |       10 |      10 |           10 |     |
+|-----|-----|----------|---------|--------------|-----|
+| ACK | NAK | SEQUENCE | CREDITS | ACK_SEQUENCE | ... |
+
+|               1 |   1 |   1 |     10 |          11 |               8 |     |
+|-----------------|-----|-----|--------|-------------|-----------------|-----|
+| PAYLOAD_PRESENT | RPC | DMA | LENGTH | RESERVED_11 | HEADER_CHECKSUM | ... |
+
+|     ... |     |
+|---------|-----|
+| PAYLOAD | ... |
+
+|               32 |
+|------------------|
+| PAYLOAD_CHECKSUM |
 
 
 * ACK (1 bit): Frame contains an acknowledgement
