@@ -55,7 +55,7 @@ The ACK and NAK bits are used in a one-hot configuration except for the first fr
 
 The SEQUENCE is used to show which frame in the serial stream it is. This is used to ACK or NAK received frames, and used to check that all frames come in the correct order, and none are missing.
 
-The CREDITS section is used to report how many 32bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer packets on the debugger side until the DUT has enough buffer space to receive the next frame. This section can be ignored on the DUT side, as the debugger should not have a limmited buffer space.
+The CREDITS section is used to report how many 32bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer packets on the debugger side until the DUT has enough buffer space to receive the next frame. This section can be ignored on the DUT side, as the debugger should not have a limited buffer space.
 
 The ACK_SEQUENCE section is used to identify which frame is being ACKd or NAKd. If this is the first frame in a session then this is expected to be zero.
 
@@ -87,10 +87,10 @@ Both sides keep a stack of sent frames that have not been ACKd yet. This stack i
 
 When a frame is properly received (in order SEQUENCE and correct CHECKSUM(s)) it is acknowledged in the next transmitted frame by setting the ACK bit and the frame's SEQUENCE number in the ACK_SEQUENCE section.
 
-Each transmitted frame sets the number of 32bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are availible on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
+Each transmitted frame sets the number of 32bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
 
-If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32bit words in the PAYLOAD are set in the LENGHT, the packet data is contained in the PACKET section as 32bit words, and the PACKET section's CRC-32 checksum is set in the PAYLOAD_checksum section.
+If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32bit words in the PAYLOAD are set in the LENGTH, the packet data is contained in the PACKET section as 32bit words, and the PACKET section's CRC-32 checksum is set in the PAYLOAD_checksum section.
 
 Frames are sent constantly back to back even when there isn't any information to send because the hardware layer is constantly clocked and we need a way of knowing that no data is being sent. We use what we call "idle frames" for this. This is just an ACK control frame without a payload. (or a control frame without ACK or NAK set and SEQUENCE set to zero for the first frame)
 
-If an anomaly occures and the two sides are out of sync then the protocol must be reset. This can be accomplished by sending a "first frame" where both ACK and NAK bits are set to zero and SEQEUNCE is set to zero. This will reset both sides state machines and flush receive buffers.
+If an anomaly occurs and the two sides are out of sync then the protocol must be reset. This can be accomplished by sending a "first frame" where both ACK and NAK bits are set to zero and SEQUENCE is set to zero. This will reset both sides state machines and flush receive buffers.
