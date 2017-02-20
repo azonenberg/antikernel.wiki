@@ -74,3 +74,21 @@ The HEADER_CHECKSUM is the CRC-8 of the preceding 56 bits that comprise the fram
 The PAYLOAD section holds one or more 32bit aligned words of packet data. This section __ONLY__ exists in extended frames.
 
 The PAYLOAD_CHECKSUM section holds the CRC-32 of the PAYLOAD section. This section __ONLY__ exists in extended frames.
+
+# Protocol Operation
+
+The purpose of this protocol is to encapsulate the NoC packets and transmit them over a full duplex serial interface (JTAG/SPI) and preserve data integrity. The protocol also implements retransmission and flow control.
+
+Data integrity is preserved by labeling each frame with a SEQUENCE number and verifying each received frame is in sequential order, as well as verifying the CHECKSUM(s) (HEADER_CHECKSUM and PAYLOAD_CHECKSUM) of each frame. The SEQUENCE number is incremented each frame, starting from 0, up to 1023, and then wrapping back around to 0 again. If a frame with an out of order SEQUENCE number or bad CHECKSUM is received, then all following data frames are ignored, and the next outgoing frame will have it's NAK bit set with frame SEQUENCE number to start retransmission from set in the ACK_SEQUENCE section.
+
+Both sides keep a stack of sent frames that have not been ACKd yet. This stack is used for retransmission when a frame was lost or corrupted. When a NAK is received, then the frame that was NAKd and all frames after it are retransmitted from the stack.
+
+When a frame is properly received (in order SEQUENCE and correct CHECKSUM(s)) it is acknowledged in the next transmitted frame by setting the ACK bit and the frame's SEQUENCE number in the ACK_SEQUENCE section.
+
+Each transmitted frame sets the number of 32bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are availible on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
+
+If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32bit words in the PAYLOAD are set in the LENGHT, the packet data is contained in the PACKET section as 32bit words, and the PACKET section's CRC-32 checksum is set in the PAYLOAD_checksum section.
+
+Frames are sent constantly back to back even when there isn't any information to send because the hardware layer is constantly clocked and we need a way of knowing that no data is being sent. We use what we call "idle frames" for this. This is just an ACK control frame without a payload. (or a control frame without ACK or NAK set and SEQUENCE set to zero for the first frame)
+
+If an anomaly occures and the two sides are out of sync then the protocol must be reset. This can be accomplished by sending a "first frame" where both ACK and NAK bits are set to zero and SEQEUNCE is set to zero. This will reset both sides state machines and flush receive buffers.
