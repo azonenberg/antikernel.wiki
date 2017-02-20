@@ -79,7 +79,9 @@ The PAYLOAD_CHECKSUM section holds the CRC-32 of the PAYLOAD section. This secti
 
 The purpose of this protocol is to encapsulate the NoC packets and transmit them over a full duplex serial interface (JTAG/SPI) and preserve data integrity. The protocol also implements retransmission and flow control.
 
-Data integrity is preserved by labeling each frame with a SEQUENCE number and verifying each received frame is in sequential order, as well as verifying the CHECKSUM(s) (HEADER_CHECKSUM and PAYLOAD_CHECKSUM) of each frame. The SEQUENCE number is incremented each frame, starting from 0, up to 1023, and then wrapping back around to 0 again. If a frame with an out of order SEQUENCE number or bad CHECKSUM is received, then all following data frames are ignored, and the next outgoing frame will have it's NAK bit set with frame SEQUENCE number to start retransmission from set in the ACK_SEQUENCE section.
+Data integrity is preserved by labeling each frame with a SEQUENCE number and verifying each received frame is in sequential order, as well as verifying the CHECKSUM(s) (HEADER_CHECKSUM and PAYLOAD_CHECKSUM) of each frame. The SEQUENCE number is incremented each frame, starting from 0, up to 1023, and then wrapping back around to 0 again.
+
+If a frame with an out of order SEQUENCE number or bad CHECKSUM is received, then all following data frames are ignored, and the next outgoing frame will have it's NAK bit set with frame SEQUENCE number to start retransmission from set in the ACK_SEQUENCE section.
 
 Both sides keep a stack of sent frames that have not been ACKd yet. This stack is used for retransmission when a frame was lost or corrupted. When a NAK is received, then the frame that was NAKd and all frames after it are retransmitted from the stack.
 
