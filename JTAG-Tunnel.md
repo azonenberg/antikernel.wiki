@@ -4,7 +4,6 @@ The JTAG debug tunnel provides a bridge from PC-based test code to IP running on
 
 ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
 
-
 # Frame Format
 
 ## Control / Base frame
@@ -20,10 +19,10 @@ ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
 * ACK (1 bit): Frame contains an acknowledgement
 * NAK (1 bit): Frame contains a negative acknowledgement
 * SEQUENCE (10 bits): Frame sequence number (0-1023)
-* CREDITS (10 bits): Number of 32bit words left in the receiver's buffer
+* CREDITS (10 bits): Number of 32-bit words left in the receiver's buffer
 * ACK_SEQUENCE (10 bits): Frame sequence number being ACKd or NAKd
 * PAYLOAD_PRESENT (1 bit): Frame is extended and contains a payload section
-* RESERVED_23 (23 bits): Padding to extend the frame to fit in a 32bit word
+* RESERVED_23 (23 bits): Padding to extend the frame to fit in a 32-bit word
 * HEADER_CHECKSUM (8 bits): CRC-8 checksum of the frame header (ACK+NAK+SEQUENCE+CREDITS+ACK_SEQUENCE+PAYLOAD_PRESENT+RESERVED_23)
 
 ## Data / Extended frame
@@ -48,13 +47,13 @@ ROUGH DRAFT OF THE PROTOCOL, UNFINISHED
 * ACK (1 bit): Frame contains an acknowledgement
 * NAK (1 bit): Frame contains a negative acknowledgement
 * SEQUENCE (10 bits): Frame sequence number (0-1023)
-* CREDITS (10 bits): Number of 32bit words left in the receiver's buffer
+* CREDITS (10 bits): Number of 32-bit words left in the receiver's buffer
 * ACK_SEQUENCE (10 bits): Frame sequence number being ACKd or NAKd
 * PAYLOAD_PRESENT (1 bit): Frame is extended and contains a payload section
 * RPC (1 bit): RPC payload
 * DMA (1 bit): DMA payload
-* LENGTH (10 bits): Number of 32bit words in the PAYLOAD section
-* RESERVED_11 (11 bits): Padding to extend the frame to fit in a 32bit word
+* LENGTH (10 bits): Number of 32-bit words in the PAYLOAD section
+* RESERVED_11 (11 bits): Padding to extend the frame to fit in a 32-bit word
 * HEADER_CHECKSUM (8 bits): CRC-8 checksum of the frame header (ACK+NAK+SEQUENCE+CREDITS+ACK_SEQUENCE+PAYLOAD_PRESENT+RPC+DMA+LENGTH+RESERVED_11)
 * PAYLOAD (variable): Packet data
 * PAYLOAD_CHECKSUM (32 bits): CRC-32 of the extended section (PAYLOAD)
@@ -70,23 +69,23 @@ The ACK and NAK bits are used in a one-hot configuration except for the first fr
 
 The SEQUENCE is used to show which frame in the serial stream it is. This is used to ACK or NAK received frames, and used to check that all frames come in the correct order, and none are missing.
 
-The CREDITS section is used to report how many 32bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer packets on the debugger side until the DUT has enough buffer space to receive the next frame. This section can be ignored on the DUT side, as the debugger should not have a limited buffer space.
+The CREDITS section is used to report how many 32-bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer packets until the other side has enough free buffer space to receive the next frame.
 
 The ACK_SEQUENCE section is used to identify which frame is being ACKd or NAKd. If this is the first frame in a session then this is expected to be zero.
 
 The PAYLOAD_PRESENT bit is used to indicate if the frame is extended and contains a PAYLOAD and PAYLOAD_CHECKSUM sections. This also means some of the normally RESERVED bits are used for more header information for the PAYLOAD. (RPC, DMA, and LENGTH)
 
-The RESERVED_23 section is used as padding to fill out the control frame to the 32bit word boundary and is expected to be set to zero. This section is used __ONLY__ in control frames, and is replaced with RESERVED_11 in extended frames.
+The RESERVED_23 section is used as padding to fill out the control frame to the 32-bit word boundary and is expected to be set to zero. This section is used __ONLY__ in control frames, and is replaced with RESERVED_11 in extended frames.
 
-The RESERVED_11 section is used as padding to fill out the extended frame to the 32bit word boundary and is expected to be set to zero. This section is used __ONLY__ in extended frames, and is replaced with RESERVED_23 in control frames.
+The RESERVED_11 section is used as padding to fill out the extended frame to the 32-bit word boundary and is expected to be set to zero. This section is used __ONLY__ in extended frames, and is replaced with RESERVED_23 in control frames.
 
 The RPC and DMA bits are used in a one-hot configuration in to indicate what type of packet the PAYLOAD contains. These bits are __ONLY__ used in the extended frames, otherwise they are part of the RESERVED_23 section.
 
-The LENGTH section is used to indicate how many 32bit words long the PAYLOAD section is. This section is __ONLY__ used in the extended frames, otherwise this section is part of the RESERVED_23 section.
+The LENGTH section is used to indicate how many 32-bit words long the PAYLOAD section is. This section is __ONLY__ used in the extended frames, otherwise this section is part of the RESERVED_23 section.
 
 The HEADER_CHECKSUM is the CRC-8 of the preceding 56 bits that comprise the frame header.
 
-The PAYLOAD section holds one or more 32bit aligned words of packet data. This section __ONLY__ exists in extended frames.
+The PAYLOAD section holds one or more 32-bit aligned words of packet data. This section __ONLY__ exists in extended frames.
 
 The PAYLOAD_CHECKSUM section holds the CRC-32 of the PAYLOAD section. This section __ONLY__ exists in extended frames.
 
@@ -102,9 +101,9 @@ Both sides keep a stack of sent frames that have not been ACKd yet. This stack i
 
 When a frame is properly received (in order SEQUENCE and correct CHECKSUM(s)) it is acknowledged in the next transmitted frame by setting the ACK bit and the frame's SEQUENCE number in the ACK_SEQUENCE section.
 
-Each transmitted frame sets the number of 32bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
+Each transmitted frame sets the number of 32-bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
 
-If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32bit words in the PAYLOAD are set in the LENGTH, the packet data is contained in the PACKET section as 32bit words, and the PACKET section's CRC-32 checksum is set in the PAYLOAD_checksum section.
+If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32-bit words in the PAYLOAD are set in the LENGTH, the packet data is contained in the PACKET section as 32-bit words, and the PACKET section's CRC-32 checksum is set in the PAYLOAD_checksum section.
 
 Frames are sent constantly back to back even when there isn't any information to send because the hardware layer is constantly clocked and we need a way of knowing that no data is being sent. We use what we call "idle frames" for this. This is just an ACK control frame without a payload. (or a control frame without ACK or NAK set and SEQUENCE set to zero for the first frame)
 
