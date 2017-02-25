@@ -28,3 +28,4 @@ Generally use "ANSI" or "Visual Studio" style if in doubt.
 * Do not use "=" assignments under any circumstances.
 * Combinatorial "always" blocks must use "*" instead of an explicit sensitivity list.
 * All parameters and ports must be named rather than specified by position.
+* Use Verilog-2005 "one declaration" style for module ports when possible.
