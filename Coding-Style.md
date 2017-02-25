@@ -8,6 +8,7 @@
 * Copyright date in headers should be changed to "2012-_current year_" when a file is modified (or created). Do not change copyright date on files at the start of a year "just because".
 * Use CamelCase for multi-word identifier names
 * Don't be afraid to use parentheses to clarify precedence even if not mandatory. Example: `if( (foo == "bar") || (baz == 42) )`. If an 8th grader can't tell the order of operations in your code, you're not using enough parentheses.
+* Compiler warnings, or static analysis errors, are not tolerated. Fix your code or explicitly disable that warning for that line of code with a pragma or similar. In this case, you MUST comment to justify why the warning is a false positive.
 
 # C/C++
 
@@ -29,3 +30,5 @@ Generally use "ANSI" or "Visual Studio" style if in doubt.
 * Combinatorial "always" blocks must use "*" instead of an explicit sensitivity list.
 * All parameters and ports must be named rather than specified by position.
 * Use Verilog-2005 "one declaration" style for module ports when possible.
+* Always specify default values for combinatorial blocks. Use of level-triggered latches for any reason is forbidden.
+* Don't do any of the dumb things mentioned here https://github.com/azonenberg/openfpga/wiki/Linter-notes
