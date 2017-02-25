@@ -97,13 +97,15 @@ When a frame is properly received (in order SEQUENCE and correct CHECKSUM(s)) it
 
 If a side received a number of valid frames while it was sending a long frame (thus unable to ACK the received frames) then it can simply ACK the last properly received frame to acknowledge that frame and all previously received and unACKd frames in it's next transmission.
 
-Both sides keep a stack of sent frames that have not been ACKd yet. This stack is used for retransmission when a frame was lost or corrupted. When an ACK is received the frame is removed from the stack. When a NAK is received, the frame that was NAKd and all frames after it are retransmitted from the stack.
+Both sides keep a FIFO buffer of sent frames that have not been ACKd yet. The buffer is used for retransmission when a frame is lost or corrupted. When an ACK is received the frame is removed from the buffer. When a NAK is received, the frame that was NAKd and all frames after it are retransmitted from the buffer.
 
 If a frame with an out of order SEQUENCE number or bad CHECKSUM is received, then all following data frames are ignored, and the next outgoing frame will have it's NAK bit set with the frame SEQUENCE number to start retransmission from set in the ACK_SEQUENCE section.
 
 The host counts the number of errors in a row received on the link. This includes received NAKs and CRC failures. If the number of errors is above a threshold then the link is considered out of sync, and must be reset.
 
 Each transmitted frame sets the number of 32-bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
+
+Control frames are always legal to send regardless of CREDITS state as control frames are not buffered.
 
 If the frame contains packet data then the PAYLOAD_PRESENT bit is set, the RPC or DMA bit is set (depending on which network the packet is for), the number of 32-bit words in the PAYLOAD are set in the LENGTH, the packet data is contained in the PAYLOAD section as 32-bit words, and the PAYLOAD section's CRC-32 checksum is set in the PAYLOAD_CHECKSUM section. It is considered a critical error if both RPC and DMA bits are set/unset (not one-hot) when the PAYLOAD_PRESENT bit is set.
 
@@ -115,4 +117,4 @@ If the host side encounters a critical error (such as receiving a frame with bot
 
 If an anomaly occurs and the two sides are out of sync then the link must be reset by the host. (the host is the only side responsible for link reset) This is done out of band, over JTAG: leave SHIFT-DR and return, SPI: deassert CS and then reassert.
 
-Link reset means both sides unACKd stacks are flushed, receive buffers are flushed, SEQUENCEs set to zero and all other state reset.
+Link reset means both sides unACKd FIFO buffers are flushed, receive buffers are flushed, SEQUENCEs set to zero and all other state reset. Any data in the buffers are lost during reset. This may change in a future protocol version.
