@@ -81,11 +81,11 @@ The RPC and DMA bits are used in a one-hot configuration in to indicate what typ
 
 The LENGTH section is used to indicate how many 32-bit words long the PAYLOAD section is. This section is __ONLY__ used in the extended frames, otherwise this section is part of the RESERVED_23 section.
 
-The HEADER_CHECKSUM is the CRC-8 of the preceding 56 bits that comprise the frame header.
+The HEADER_CHECKSUM is the CRC-8 (using the ATM HEC polynomial, x^8 + x^2 + x^1 + 1) of the preceding 56 bits that comprise the frame header.
 
 The PAYLOAD section holds one or more 32-bit aligned words of packet data. This section __ONLY__ exists in extended frames.
 
-The PAYLOAD_CHECKSUM section holds the CRC-32 of the PAYLOAD section. This section __ONLY__ exists in extended frames.
+The PAYLOAD_CHECKSUM section holds the CRC-32 (using the Ethernet polynomial, x^32 + x^26 + x^23 + x^22 + x^16 + x^12 + x^11 + x^10 + x^8 + x^7 + x^5 + x^4 + x^2 + x^1 + 1) of the PAYLOAD section. This section __ONLY__ exists in extended frames.
 
 # Protocol Operation
 
