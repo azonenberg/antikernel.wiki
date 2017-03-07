@@ -101,6 +101,8 @@ Both sides keep a FIFO buffer of sent frames that have not been ACKd yet. The bu
 
 If a frame with an out of order SEQUENCE number or bad CHECKSUM is received, then all following data frames are ignored, and the next outgoing frame will have it's NAK bit set with the frame SEQUENCE number to start retransmission from set in the ACK_SEQUENCE section.
 
+If a frame's header checksum is incorrect it is considered a critical error and the link must be reset. This is due to the possibility of an unknown length payload frame, and if the header is corrupt then we do not know it's length, and thus can not regain synchronization without a link reset.
+
 The host counts the number of errors in a row received on the link. This includes received NAKs and CRC failures. If the number of errors is above a threshold then the link is considered out of sync, and must be reset.
 
 Each transmitted frame sets the number of 32-bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
