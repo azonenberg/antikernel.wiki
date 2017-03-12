@@ -4,10 +4,9 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 
 | **Name**     | **Task** | **Deadline** |
 | :------------|:------------------------------------|:---|
-| Griffon      | Doc/arch: Define and document new JTAG debug protocol | 2017-02-16 |
-| M. Grube     | Doc: Create wiki page describing RPC protocol and packet format | 2017-02-11 |
-| M. Grube     | BSP: Create BSP for Mojo-V1 | 2017-02-18 |
-| A. Zonenberg | Build: Be able to compile GreenPAK bitstreams w/ Splash | 2017-02-12 |
+| Griffon      | Doc/arch: Simulator for NoC architectures | TODO |
+| M. Grube     | N/A | N/A |
+| A. Zonenberg | Debug: RPC loopback over JTAG | 2017-03-18 |
 
 ## Wishlist
 
