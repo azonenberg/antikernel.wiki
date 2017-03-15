@@ -17,7 +17,7 @@ DRAFT OF PROTOCOL
 * ACK (1 bit): Frame contains an acknowledgement
 * NAK (1 bit): Frame contains a negative acknowledgement
 * SEQUENCE (10 bits): Frame sequence number (0-1023)
-* CREDITS (10 bits): Number of 32-bit words left in the receiver's buffer
+* CREDITS (10 bits): Number of 128-bit words left in the receiver's buffer
 * ACK_SEQUENCE (10 bits): Frame sequence number being ACKd or NAKd
 * PAYLOAD_PRESENT (1 bit): Frame is extended and contains a payload section
 * RESERVED_23 (23 bits): Padding to extend the frame to fit in a 32-bit word
@@ -29,9 +29,9 @@ DRAFT OF PROTOCOL
 |-----|-----|----------|---------|--------------|-----|
 | ACK | NAK | SEQUENCE | CREDITS | ACK_SEQUENCE | ... |
 
-|               1 |   1 |   1 |     10 |          11 |               8 |     |
-|-----------------|-----|-----|--------|-------------|-----------------|-----|
-| PAYLOAD_PRESENT | RPC | DMA | LENGTH | RESERVED_11 | HEADER_CHECKSUM | ... |
+|               1 |   1 |   1 |          11 |     10 |               8 |     |
+|-----------------|-----|-----|-------------|--------|-----------------|-----|
+| PAYLOAD_PRESENT | RPC | DMA | RESERVED_11 | LENGTH | HEADER_CHECKSUM | ... |
 
 |     ... |     |
 |---------|-----|
@@ -45,13 +45,13 @@ DRAFT OF PROTOCOL
 * ACK (1 bit): Frame contains an acknowledgement
 * NAK (1 bit): Frame contains a negative acknowledgement
 * SEQUENCE (10 bits): Frame sequence number (0-1023)
-* CREDITS (10 bits): Number of 32-bit words left in the receiver's buffer
+* CREDITS (10 bits): Number of 128-bit words left in the receiver's buffer
 * ACK_SEQUENCE (10 bits): Frame sequence number being ACKd or NAKd
 * PAYLOAD_PRESENT (1 bit): Frame is extended and contains a payload section
 * RPC (1 bit): RPC payload
 * DMA (1 bit): DMA payload
-* LENGTH (10 bits): Number of 32-bit words in the PAYLOAD section
 * RESERVED_11 (11 bits): Padding to extend the frame to fit in a 32-bit word
+* LENGTH (10 bits): Number of 32-bit words in the PAYLOAD section
 * HEADER_CHECKSUM (8 bits): CRC-8 checksum of the frame header (ACK+NAK+SEQUENCE+CREDITS+ACK_SEQUENCE+PAYLOAD_PRESENT+RPC+DMA+LENGTH+RESERVED_11)
 * PAYLOAD (variable): Packet data
 * PAYLOAD_CHECKSUM (32 bits): CRC-32 of the extended section (PAYLOAD)
@@ -67,7 +67,7 @@ The ACK and NAK bits are used in a one-hot configuration. (except for the first 
 
 The SEQUENCE is used to show which frame in the serial stream it is. This is used to ACK or NAK received frames, and used to check that all frames come in the correct order, and none are missing.
 
-The CREDITS section is used to report how many 32-bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer frames until the other side has enough free buffer space to receive the next frame.
+The CREDITS section is used to report how many 128-bit words of free space are left in the receive buffer. This is used to implement a flow control mechanism to buffer frames until the other side has enough free buffer space to receive the next frame.
 
 The ACK_SEQUENCE section is used to identify which frame is being ACKd or NAKd. If this is a frame right after link start/reset (before the link is established) then this is expected to be set to zero.
 
@@ -105,7 +105,7 @@ If a frame's header checksum is incorrect it is considered a critical error and 
 
 The host counts the number of errors in a row received on the link. This includes received NAKs and CRC failures. If the number of errors is above a threshold then the link is considered out of sync, and must be reset.
 
-Each transmitted frame sets the number of 32-bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
+Each transmitted frame sets the number of 128-bit words left in that side's receive buffer in the CREDITS section of the frame. The other side uses this information along with the ACKd sequence number, and a counter of how many words have been transmitted since that ACK to know how many words of buffer space are available on the other side. This is used to implement flow control, and buffer frames until the receive buffer has enough free space for the next frame.
 
 Control frames are always legal to send regardless of CREDITS state as control frames are not buffered.
 
