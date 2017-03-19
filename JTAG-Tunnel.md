@@ -59,6 +59,8 @@ DRAFT OF PROTOCOL
 
 ## Frame Description
 
+All integer fields use network byte order (MSB first). Checksums are calculated in network byte order.
+
 Each control frame header consists of the ACK, NAK, SEQUENCE, CREDITS, ACK_SEQUENCE, PAYLOAD_PRESENT, RESERVED_23, and HEADER_CHECKSUM.
 
 Each extended frame consists of the control frame as a header base, and extends it to add the PAYLOAD and PAYLOAD_CHECKSUM sections. It also uses part of the RESERVED_23 section to add RPC, DMA, and LENGTH sections. The RESERVED_11 section is then used in place of the RESERVED_23 section.
