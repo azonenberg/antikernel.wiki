@@ -7,7 +7,7 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 | Griffon      | Tools: Simulator for NoC architectures | TODO |
 | Griffon      | Doc: Write setup guide for splash and jtaghal | TODO |
 | M. Grube     | N/A | N/A |
-| A. Zonenberg | Debug: RPC loopback over JTAG | 2017-03-18 |
+| A. Zonenberg | Debug: RPC loopback over JTAG | 2017-03-30 |
 
 ## Wishlist
 
