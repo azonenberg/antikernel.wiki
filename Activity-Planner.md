@@ -4,9 +4,10 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 
 | **Name**     | **Task** | **Deadline** |
 | :------------|:------------------------------------|:---|
-| Griffon      | Tools: Simulator for NoC architectures | TODO |
+| Unassigned   | Tools: Simulator for NoC architectures | TODO |
 | Griffon      | Doc: Write setup guide for splash and jtaghal | TODO |
 | M. Grube     | N/A | N/A |
+| T. Richter   | Research: Literature survey for second-gen NoC architecture | 2017-04-15 |
 | A. Zonenberg | Debug: RPC loopback over JTAG | 2017-03-30 |
 
 ## Wishlist
