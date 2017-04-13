@@ -4,11 +4,10 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 
 | **Name**     | **Task** | **Deadline** |
 | :------------|:------------------------------------|:---|
-| Unassigned   | Tools: Simulator for NoC architectures | TODO |
 | Griffon      | Doc: Document RPCv3 protocol | TODO |
 | M. Grube     | N/A | N/A |
 | M. Richter   | Research: Literature survey for second-gen NoC architecture | 2017-04-15 |
-| A. Zonenberg | Debug: RPC loopback over JTAG | 2017-03-30 |
+| A. Zonenberg | Tools: Simulator for quadtree NoC | 2017-04-15 |
 
 ## Wishlist
 
