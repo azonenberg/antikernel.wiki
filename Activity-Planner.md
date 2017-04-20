@@ -7,7 +7,7 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 | Griffon      | Doc: Document RPCv3 protocol | TODO |
 | M. Grube     | N/A | N/A |
 | M. Richter   | Research: Literature survey for second-gen NoC architecture | 2017-04-15 |
-| A. Zonenberg | Tools: Simulator for quadtree NoC | 2017-04-15 |
+| A. Zonenberg | NoC: Design and implement RPCv3 router | 2017-05-15 |
 
 ## Wishlist
 
