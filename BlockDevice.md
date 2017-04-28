@@ -29,3 +29,5 @@ The read address must be aligned to the block size. The read length must be an i
 Writes data to the device, if supported.
 
 The write address must be aligned to the block size. The write length must be an integer multiple of the block size; nodes must properly handle multi-block write (up to a maximum of the DMA network MTU) even if this means performing multiple consecutive operations at the physical layer.
+
+Note that some block devices may require an erase operation or similar preparatory command to write to a non-blank location.
