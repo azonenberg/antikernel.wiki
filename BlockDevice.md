@@ -1,6 +1,6 @@
 # BlockDevice device class
 
-A BlockDevice is a node which stores data in fixed-size chunks. Nodes must read/write data in multiples of the chunk size.
+A BlockDevice is a node which stores data in fixed-size chunks. Nodes must read/write one or more chunks with each transaction.
 
 Not all block devices support both reading and writing, for example a ROM is a read-only block device.
 
