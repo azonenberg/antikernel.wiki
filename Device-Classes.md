@@ -56,7 +56,10 @@ Call:
 Return success:
 * All fields not specified. Implementation-defined metadata is allowed.
 
-## RMGR_PURGE (RPC call 0x03)
+Return fail:
+* All fields not specified. Implementation-defined metadata is allowed.
+
+### RMGR_PURGE (RPC call 0x03)
 
 Frees all resources of the given type owned by the caller. The net effect is equivalent to calling RMGR_FREE on each open handle in an implementation-defined order.
 
