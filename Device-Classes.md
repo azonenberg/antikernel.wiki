@@ -2,13 +2,9 @@ Each device may support one or more standard device interfaces, plus custom comm
 
 # Interface types
 
-## BlockDevice
-
-TODO
-
-## CharacterDevice
-
-TODO
+* [[BlockDevice]]
+* [[CharacterDevice]]
+* [[ResourceManager]]
 
 ## ResourceManager
 
