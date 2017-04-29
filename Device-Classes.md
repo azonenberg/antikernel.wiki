@@ -9,6 +9,7 @@ TODO: Talk about discovery stuff
 * [[BlockDevice]]
 * [[CharacterDevice]]
 * [[ResourceManager]]
+* [[StreamDevice]]
 
 # Device Classes
 
