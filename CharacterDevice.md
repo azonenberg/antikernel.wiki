@@ -4,7 +4,7 @@ A CharacterDevice is a node which stores data in bytes, and is randomly addressa
 
 Not all character devices support both reading and writing, for example a ROM is a read-only block device.
 
-Many (but not necessarily all) CharacterDevice nodes implement the ResourceManager interface.
+Many (but not necessarily all) CharacterDevice nodes implement the [[ResourceManager]] interface.
 
 Some CharacterDevice nodes are backed by memory or storage, while others are backed by I/O (for example, a network controller). Reading and writing a memory/storage device is idempotent. In other words, two consecutive reads of the same address without a write between them will return the same data. Two consecutive writes of the same data to the same address are indistinguishable from one. With an I/O device, on the other hand, two consecutive reads will read different data from the incoming buffer and two consecutive writes will send the message twice.
 
