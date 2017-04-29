@@ -1,0 +1,1 @@
+A CharacterDevice is a node which stores data in bytes, and is randomly addressable.
