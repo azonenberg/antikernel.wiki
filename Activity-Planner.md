@@ -7,7 +7,7 @@ TODO: Should this go on the issue tracker even if a lot of the work is doc focus
 | K. Keith     | Doc: Document RPCv3 network/transport layer | TODO |
 | Griffon      | Doc: Document RPCv3 link layer | TODO |
 | M. Grube     | N/A | N/A |
-| M. Richter   | Research: Literature survey for second-gen NoC architecture | 2017-04-15 |
+| M. Richter   | N/A | N/A|
 | A. Zonenberg | NoC: Design and implement RPCv3 router | 2017-05-15 |
 
 ## Wishlist
